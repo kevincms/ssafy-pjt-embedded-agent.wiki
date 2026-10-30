@@ -1,4 +1,4 @@
-# Jetson Nano 1세대에서 Gemma 3 1B 구동 테스트
+# Jetson Nano 1세대(15번)에서 Gemma 3 1B 구동 테스트
 
 > 테스트 날짜: 2026-10-30  
 > 목적: Jetson Nano에서 한국어 명령을 처리하고 로봇 제어용 JSON을 생성할 수 있는지 확인
