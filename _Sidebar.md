@@ -15,3 +15,8 @@
 
 **기기 비교**
 - [Gemma 3 1B 성능 비교](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Gemma-3-1B-Jetson-Nano%EC%99%80-Raspberry-Pi-5-%EB%B9%84%EA%B5%90)
+
+### 공부 자료
+
+- [MCU·펌웨어 기초](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/MCU-%ED%8E%8C%EC%9B%A8%EC%96%B4-%EA%B8%B0%EC%B4%88)
+- [MCU·펌웨어 기초 상세](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/MCU-%ED%8E%8C%EC%9B%A8%EC%96%B4-%EA%B8%B0%EC%B4%88-%EC%83%81%EC%84%B8)
