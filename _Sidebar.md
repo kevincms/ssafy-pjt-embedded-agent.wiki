@@ -1,0 +1,13 @@
+### 프로젝트
+
+- [위키 홈](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki)
+- [보드·모듈 선정](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EB%B3%B4%EB%93%9C-%EB%AA%A8%EB%93%88-%EC%84%A0%EC%A0%95)
+- [보드·모듈 후보 비교](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EB%B3%B4%EB%93%9C-%EB%AA%A8%EB%93%88-%ED%9B%84%EB%B3%B4-%EB%B9%84%EA%B5%90)
+
+### 경량 LLM 테스트
+
+**Jetson Nano**
+- [Gemma 3 1B 테스트](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Jetson-Nano-1%EC%84%B8%EB%8C%80-Gemma-3-1B-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+
+**Raspberry Pi 5**
+- 테스트 결과 작성 예정
