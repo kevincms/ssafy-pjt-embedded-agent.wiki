@@ -13,4 +13,4 @@ SSAFY 관통 PJT의 기획과 의견 교환을 이곳에서 진행합니다.
 
 ## 문서
 
-- [보드·모듈 후보 비교 (20만원 기준)](https://github.com/kevincms/ssafy-pjt-embedded-agent/blob/main/docs/board-candidates.md)
+- [보드·모듈 후보 비교 (20만원 기준)](보드-모듈-후보-비교)
