@@ -10,4 +10,7 @@
 - [Gemma 3 1B 테스트](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Jetson-Nano-1%EC%84%B8%EB%8C%80-Gemma-3-1B-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
 **Raspberry Pi 5**
-- 테스트 결과 작성 예정
+- [Gemma 3 1B 테스트](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Raspberry-Pi-5-Gemma-3-1B-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+
+**기기 비교**
+- [Gemma 3 1B 성능 비교](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Gemma-3-1B-Jetson-Nano%EC%99%80-Raspberry-Pi-5-%EB%B9%84%EA%B5%90)
