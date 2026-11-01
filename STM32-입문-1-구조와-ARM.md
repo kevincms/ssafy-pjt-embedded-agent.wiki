@@ -75,6 +75,7 @@
 아래는 강의 그림(0:39)과 데이터시트 블록 다이어그램 설명(8:27\~13:32)을 학습용으로 단순화한 구조도다. 실제 칩의 버스는 더 복잡하다(여러 버스를 교통정리하는 버스 매트릭스, 여러 갈래의 AHB 등). 우리 F103RB 구조도는 [MCU 펌웨어 기초 상세 3장](MCU-펌웨어-기초-상세#3-stm32-mcu-내부-구조)에 있다.
 
 ```mermaid
+%%{init: {"themeVariables": {"lineColor": "#d9480f", "clusterBkg": "rgba(128,128,128,0.08)"}}}%%
 flowchart TB
     subgraph MCU["STM32F767 MCU: ST가 설계·판매하는 칩"]
       subgraph CORE["Cortex-M7 코어: ARM이 설계"]
@@ -108,6 +109,7 @@ flowchart TB
     GPIO --> LED["LED · 버튼"]
     P2 --> INV["3상 인버터 · 스로틀"]
     P1 --> EXT["PC · 센서 · 다른 보드"]
+    linkStyle default stroke-width:2.5px
 ```
 
 **그림 읽는 법**

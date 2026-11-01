@@ -118,6 +118,7 @@ MCU에 내장된 USB(PA11/PA12)는 이것과 **별개**다. 보드에 USB 커넥
 아래는 학습용으로 단순화한 구조도다. 실제 내부 버스 구조와 모든 주변장치를 그대로 표현한 회로도는 아니다.
 
 ```mermaid
+%%{init: {"themeVariables": {"lineColor": "#d9480f", "clusterBkg": "rgba(128,128,128,0.08)"}}}%%
 flowchart TB
     subgraph MCU["STM32F103RB MCU"]
       CPU["CPU<br>ARM Cortex-M3"]
@@ -145,6 +146,7 @@ flowchart TB
     GPIO --> IO["버튼 / LED / 드라이버"]
     ADC --> SENSOR["아날로그 센서"]
     COMM --> EXTERNAL["PC / 다른 MCU / 통신 장치"]
+    linkStyle default stroke-width:2.5px
 ```
 
 ### 3.1 CPU, 메모리, 레지스터, 버스
@@ -332,6 +334,7 @@ MCU를 **물리적으로 재설계**하는 것이 아니라, MCU에 이미 있�
 ### 6.2 개발 흐름
 
 ```mermaid
+%%{init: {"themeVariables": {"lineColor": "#d9480f", "clusterBkg": "rgba(128,128,128,0.08)"}}}%%
 flowchart TD
     A["PC에서 C/C++ 코드 작성<br>STM32CubeIDE 등"] --> B["MCU용 컴파일·링크<br>.o / .elf 생성, 필요 시 .bin / .hex"]
     B --> C["ST-LINK를 이용한 기록(Flashing)"]
@@ -339,6 +342,7 @@ flowchart TD
     D --> E["전원 인가 또는 리셋 후 MCU가 프로그램 실행"]
     E --> F["디버깅/로그 확인 → 수정·재기록"]
     F --> A
+    linkStyle default stroke-width:2.5px
 ```
 
 STM32는 전원을 껐다 켜도 내장 Flash의 펌웨어가 유지된다. 전원이 들어오면 부트 설정과 초기화 과정을 거쳐 프로그램이 실행된다.
@@ -448,6 +452,7 @@ Arduino 개발도 MCU에서 실행되는 펌웨어 개발이다. Arduino 라이�
 STM32는 Agent가 다루는 **현장 장비 중 하나**다. 실제 현장 장비를 처음부터 바로 다루기는 부담이 커서, STM32에 장비처럼 동작하는 펌웨어를 올려 대신 쓴다. Jetson Nano와 서버 LLM은 이 장비의 상태 수집·진단·테스트를 돕는다. AI는 진단과 작업 계획 초안을 맡고, 장비 상태를 바꾸는 실행은 Jetson의 검증과 사용자 승인을 거친다. 주제와 구성은 바뀔 수 있다.
 
 ```mermaid
+%%{init: {"themeVariables": {"lineColor": "#d9480f", "clusterBkg": "rgba(128,128,128,0.08)"}}}%%
 flowchart TD
     subgraph FIELD["현장 장비"]
       S["센서 / 버튼 / 모의 오류 입력"] --> M["STM32F103RB<br>장비처럼 동작하는 펌웨어<br>상태 코드 · 명령 처리"]
@@ -458,6 +463,7 @@ flowchart TD
     E <-->|"네트워크 API"| A["서버 LLM<br>매뉴얼 기반 진단 · 작업 계획 초안"]
     U["사용자<br>결과 검수 · 실행 승인"] --> E
     A --> U
+    linkStyle default stroke-width:2.5px
 ```
 
 ### 8.1 Agent가 STM32로 하는 일
