@@ -70,9 +70,11 @@
 
 ---
 
-## 2. STM32 MCU 내부 구조 (강의 F767 기준)
+## <a name="part-map"></a>2. STM32 MCU 내부 구조 (강의 F767 기준)
 
 아래는 강의 그림(0:39)과 데이터시트 블록 다이어그램 설명(8:27\~13:32)을 학습용으로 단순화한 구조도다. 실제 칩의 버스는 더 복잡하다(여러 버스를 교통정리하는 버스 매트릭스, 여러 갈래의 AHB 등). 우리 F103RB 구조도는 [MCU 펌웨어 기초 상세 3장](MCU-펌웨어-기초-상세#3-stm32-mcu-내부-구조)에 있다.
+
+**상자를 누르면 3장의 해당 설명으로 이동한다.** 메모리 상자와 타이머·USART 상자는 글자마다 링크가 따로 있다.
 
 ```mermaid
 %%{init: {"themeVariables": {"lineColor": "#d9480f", "clusterBkg": "rgba(128,128,128,0.08)"}}}%%
@@ -84,13 +86,13 @@ flowchart TB
         DBG["디버그 회로<br>JTAG / SWD"]
       end
       AHB["AHB 버스 (AHB1)<br>최대 216 MHz"]
-      MEM["메모리<br>Flash = 펌웨어 · SRAM = 변수"]
+      MEM["메모리<br><a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-flash'>Flash</a> = 펌웨어 · <a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-sram'>SRAM</a> = 변수"]
       GPIO["GPIO<br>디지털 입출력"]
       BRIDGE["AHB/APB 브리지<br>버스 갈림길"]
       APB2["APB2 버스<br>최대 108 MHz"]
       APB1["APB1 버스<br>최대 54 MHz"]
-      P2["TIM1 · TIM8 (고급 타이머)<br>USART1 · ADC"]
-      P1["그 밖의 타이머<br>USART2 · USART3 · I2C"]
+      P2["<a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-timer'>TIM1 · TIM8 (고급 타이머)</a><br><a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-uart'>USART1</a> · <a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-adc'>ADC</a>"]
+      P1["<a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-timer'>그 밖의 타이머</a><br><a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-uart'>USART2 · USART3</a> · <a href='https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-i2c'>I2C</a>"]
       RCC["RCC<br>클록 생성·분배"]
       NVIC --- CPU
       CPU --- AHB
@@ -109,6 +111,16 @@ flowchart TB
     GPIO --> LED["LED · 버튼"]
     P2 --> INV["3상 인버터 · 스로틀"]
     P1 --> EXT["PC · 센서 · 다른 보드"]
+    click CPU href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-cpu" "CPU 설명으로 이동"
+    click NVIC href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-nvic" "NVIC 설명으로 이동"
+    click DBG href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-debug" "디버그 포트 설명으로 이동"
+    click STLINK href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-debug" "ST-LINK 설명으로 이동"
+    click AHB href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-bus" "버스 설명으로 이동"
+    click BRIDGE href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-bus" "버스 설명으로 이동"
+    click APB2 href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-bus" "버스 설명으로 이동"
+    click APB1 href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-bus" "버스 설명으로 이동"
+    click RCC href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-clock" "클록 설명으로 이동"
+    click GPIO href "https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM#user-content-part-gpio" "GPIO 설명으로 이동"
     linkStyle default stroke-width:2.5px
 ```
 
@@ -152,16 +164,22 @@ flowchart TB
 
 비유는 **"MCU = 작은 공장 하나"**로 통일한다. CPU는 작업자, 메모리는 캐비닛과 작업대, 버스는 공장 안 도로, 클록은 공장의 박자, 주변장치는 각 작업 부서다.
 
+구성요소마다 제목 아래의 **구조 그림 보기**를 누르면 2장 구조도로 간다. 보던 곳으로 돌아올 때는 브라우저의 뒤로 가기를 누른다.
+
 ### 3.1 코어 쪽: ARM이 설계한 부분
 
-#### CPU (Cortex-M7 · Cortex-M3)
+#### <a name="part-cpu"></a>CPU (Cortex-M7 · Cortex-M3)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** Flash에 저장된 펌웨어 명령을 하나씩 읽어 계산·비교·분기를 실행하는 회로. MCU의 두뇌다.
 - **비유:** 공장의 **작업자**. 지시서(펌웨어)를 한 줄씩 읽고 그대로 일한다.
 - **예시:** "스로틀 전압이 기준보다 높으면 모터 출력을 올린다" 같은 판단을 한다. 강의 F767의 Cortex-M7은 최대 216 MHz, 우리 F103RB의 Cortex-M3은 최대 72 MHz로 동작한다.
 - **강의에서(0:39):** 그림 가운데의 CPU가 ARM이 만든 Cortex-M7 코어다. 강의는 코어를 직접 건드리지 않고, 코어에 연결된 주변장치를 다룬다.
 
-#### NVIC (Nested Vectored Interrupt Controller)
+#### <a name="part-nvic"></a>NVIC (Nested Vectored Interrupt Controller)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** 주변장치들이 보내는 **인터럽트**(급한 일 알림)를 받아, 우선순위를 정해 CPU에 전달하는 회로.
 - **비유:** 공장의 **접수 데스크**. 여러 부서가 동시에 "급해요!"를 외치면 급한 순서대로 작업자에게 전달한다. 더 급한 일이 오면 처리 중인 급한 일도 잠시 멈추게 한다(Nested = 겹쳐서 처리).
@@ -169,7 +187,9 @@ flowchart TB
 - **강의에서:** 그림에 주변장치들과 함께 나온다. 자세한 내용은 인터럽트 챕터(1:37:25\~)에서 다룬다.
 - **참고:** 그림에서는 주변장치처럼 보이지만 NVIC는 ARM이 설계한 **코어의 일부**다. 그래서 NVIC 레지스터 설명은 코어 문서인 **프로그래밍 매뉴얼**에 있고, STM32의 인터럽트 번호표(벡터 테이블)는 레퍼런스 매뉴얼에 있다.
 
-#### 디버그 포트(JTAG · SWD)와 ST-LINK
+#### <a name="part-debug"></a>디버그 포트(JTAG · SWD)와 ST-LINK
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** JTAG·SWD는 PC가 MCU 안에 접속해 펌웨어를 기록하고, 실행을 멈추거나 메모리 값을 읽는 **디버그 접속 방식**이다. **ST-LINK**는 PC의 USB 신호를 SWD·JTAG 신호로 바꿔 주는 ST의 디버거 장치다.
 - **비유:** 공장의 **감독관 출입구**와 **감독관**. 감독관(ST-LINK)은 이 출입구로 들어와 작업을 멈추게 하고, 장부(메모리)를 들여다보고, 캐비닛에 새 지시서(펌웨어)를 넣는다.
@@ -178,7 +198,9 @@ flowchart TB
 
 ### 3.2 길과 박자: 버스 · 클록
 
-#### 버스(Bus): AHB · APB · 브리지
+#### <a name="part-bus"></a>버스(Bus): AHB · APB · 브리지
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** CPU·메모리·주변장치가 데이터를 주고받는 칩 안의 **공용 통로**(신호선 묶음). STM32는 ARM이 정한 버스 규격(AMBA)의 두 종류를 쓴다.
   - **AHB**(Advanced High-performance Bus): 빠른 버스. CPU·메모리와 빠른 주변장치가 붙는다.
@@ -189,7 +211,9 @@ flowchart TB
 - **강의에서(9:28 · 11:50):** 모든 주변장치가 같은 버스·같은 주파수로 동작하지 않는다. 강의는 타이머·UART 같은 주변장치 하나하나를 **모듈**이라고 부르는데, 모듈을 설정할 때는 그 모듈이 붙은 버스의 주파수가 중요하다.
 - **왜 나누나(일반적인 설계 이유):** 빠른 버스는 전력을 많이 쓰고 만들기 어렵다. 느려도 되는 주변장치를 느린 버스에 모으면 전력과 설계 부담이 준다.
 
-#### 클록(Clock)과 RCC
+#### <a name="part-clock"></a>클록(Clock)과 RCC
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** **클록**은 일정한 간격으로 0과 1을 반복하는 박자 신호다. 디지털 회로는 이 박자의 상승 엣지(0→1)나 하강 엣지(1→0)에 맞춰 데이터를 주고받는다. **RCC**(Reset and Clock Control)는 클록을 만들고 나눠서, 각 버스와 주변장치에 공급하거나 끊는 회로다.
 - **비유:** 공장 전체에 울리는 **메트로놈**. 박자가 빠를수록 일이 빨리 진행된다. RCC는 **박자 배분실**이다. 어느 부서에 박자를 보낼지, 몇 배속으로 보낼지 정한다. 박자를 받지 못한 부서는 움직이지 않는다.
@@ -202,13 +226,17 @@ flowchart TB
 
 ### 3.3 기억 장치: Flash · SRAM
 
-#### Flash
+#### <a name="part-flash"></a>Flash
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** 펌웨어(프로그램)를 저장하는 메모리. 전원을 꺼도 내용이 남는다.
 - **비유:** **지시서 보관 캐비닛**. 공장 문을 닫아도(전원 OFF) 지시서는 그대로 있다.
 - **예시:** PC에서 빌드한 펌웨어를 ST-LINK로 Flash에 기록한다. 크기는 F103RB 128 KB, 강의 F767VI 2 MB다.
 
-#### SRAM과 메모리 제어기
+#### <a name="part-sram"></a>SRAM과 메모리 제어기
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** **SRAM**은 실행 중인 변수·스택·수신 버퍼를 두는 작업용 메모리다. 전원을 끄면 지워진다. **메모리 제어기**는 버스와 메모리 사이에서 읽기·쓰기를 처리하는 회로다.
 - **비유:** **작업대**. 일하는 동안 재료를 올려 두고, 퇴근(전원 OFF)하면 모두 치워진다.
@@ -217,14 +245,18 @@ flowchart TB
 
 ### 3.4 주변장치: ST가 설계한 부분
 
-#### GPIO (General-Purpose Input/Output)
+#### <a name="part-gpio"></a>GPIO (General-Purpose Input/Output)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** 핀 하나를 디지털 **출력**(HIGH = 3.3 V / LOW = 0 V)이나 **입력**(HIGH인지 LOW인지 읽기)으로 쓰는 주변장치.
 - **비유:** 공장 벽의 **전등 스위치와 초인종**. 출력은 스위치로 전등을 켜고 끄는 것이고, 입력은 초인종이 눌렸는지 확인하는 것이다.
 - **예시:** NUCLEO-F103RB의 초록 LED(LD2)는 PA5에, 파란 버튼(B1)은 PC13에 연결돼 있다. "PA5"는 GPIO 포트 A의 5번 핀이라는 뜻이다.
 - **강의에서(9:48):** F767의 GPIO 포트는 AHB1(216 MHz) 버스로 코어와 데이터를 주고받는다. 다음 챕터(13:32\~)의 첫 실습이 LED 켜고 끄기다. C 언어의 "Hello World"에 해당한다.
 
-#### 타이머/카운터(Timer/Counter)
+#### <a name="part-timer"></a>타이머/카운터(Timer/Counter)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** 클록 박자를 세어 시간을 재거나, 정해진 주기마다 신호·인터럽트를 만드는 주변장치. 켜진 시간의 비율을 바꾸는 **PWM** 신호도 만든다.
 - **비유:** **스톱워치 + 알람시계**. 박자를 세다가 정한 수에 이르면 알람(인터럽트)을 울린다. PWM은 스위치를 아주 빠르게 켰다 껐다 하면서 켜 둔 시간의 비율로 밝기나 속도를 조절하는 것이다.
@@ -232,14 +264,18 @@ flowchart TB
 - **강의에서(10:57):** TIM1·TIM8(과 TIM9\~TIM11)은 APB2(108 MHz)에, 그 밖의 타이머는 APB1(54 MHz)에 붙어 있다.
 - **주의:** 타이머에 실제로 들어가는 클록은 APB 버스 클록의 2배일 수 있다(APB 분주비가 1이 아닐 때). 계산 전에 클록 설정을 확인한다.
 
-#### ADC (Analog-to-Digital Converter)
+#### <a name="part-adc"></a>ADC (Analog-to-Digital Converter)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** 핀에 들어온 **아날로그 전압**(연속적인 값)을 CPU가 다룰 수 있는 **숫자**로 바꾸는 주변장치.
 - **비유:** 온도계·저울 눈금을 읽어 장부에 숫자로 적는 **계량 담당**.
 - **예시:** 12비트 ADC는 0 V\~3.3 V를 0\~4095로 나타낸다. 1.65 V가 들어오면 약 2048이 된다. 강의 ADC 챕터(1:58:34\~)는 전동킥보드 스로틀 전압을 읽는다. F103RB에도 12비트 ADC가 2개 있다.
 - **강의에서(13:14):** 타이머·UART와 함께 APB 쪽 버스에 붙어 있는 주변장치로 나온다.
 
-#### UART (Universal Asynchronous Receiver/Transmitter)
+#### <a name="part-uart"></a>UART (Universal Asynchronous Receiver/Transmitter)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** TX(보내기)·RX(받기) 두 선으로 데이터를 1비트씩 차례로 주고받는 직렬 통신 주변장치. 클록 선이 없어서 양쪽이 미리 같은 속도(**보레이트**, 예: 115200 bps)를 정해 둔다.
 - **비유:** **전화 통화**. 말하는 선과 듣는 선이 따로 있고, 두 사람이 같은 빠르기로 말하기로 약속해야 알아듣는다.
@@ -247,7 +283,9 @@ flowchart TB
 - **강의에서(10:48):** 강의 그림에서 UART는 APB2(108 MHz)에 붙어 있다.
 - **참고:** STM32 문서에는 **USART**라고 나온다. UART에 클록 선을 쓰는 동기(Synchronous) 모드를 더한 것이고, 보통은 UART처럼 쓴다. F767에서 APB2에 붙은 것은 USART1·USART6이고, 나머지 USART·UART는 APB1에 붙는다.
 
-#### I2C (Inter-Integrated Circuit)
+#### <a name="part-i2c"></a>I2C (Inter-Integrated Circuit)
+
+[▲ 구조 그림 보기](#user-content-part-map)
 
 - **정의:** SDA(데이터)·SCL(클록) 두 선을 여러 장치가 함께 쓰고, 상대를 **주소**로 불러 통신하는 직렬 통신 방식.
 - **비유:** 교실의 **출석 부르기**. 선생님(마스터)이 번호(주소)를 부르면 그 학생만 대답한다. 선 두 개로 여러 명과 이야기할 수 있다.
