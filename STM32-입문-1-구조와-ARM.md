@@ -116,6 +116,34 @@ flowchart TB
 - CPU에서 멀어질수록(AHB → 브리지 → APB) 버스가 느려진다.
 - 실선은 데이터가 오가는 버스, 점선은 RCC가 보내는 클록(박자)이다.
 
+### 2.1 실제 보드에서 찾기 (우리 NUCLEO-F103RB)
+
+구조도의 블록은 칩 안에 있어서 눈에 보이지 않는다. 아래 그림은 우리 보드의 구조도(왼쪽)와 보드 사진(오른쪽)을 화살표로 이었다. 구조도 숫자는 F103RB 기준이다(4장 표).
+
+![NUCLEO-F103RB 구조도와 보드 사진: 블록마다 보드에서 이어지는 곳을 화살표로 표시](images/stm32-intro-1/f103rb-board-map.png)
+
+- **칩(U5):** 왼쪽 구조도 전체가 보드 가운데의 칩 하나에 들어 있다.
+- **ST-LINK:** 칩의 디버그 회로(SWD)와 이어진 보드 윗부분이다. USB(CN1) 케이블 하나로 펌웨어 기록·디버그·시리얼 통신을 한다.
+- **GPIO 핀은 51개다.** 포트 A\~D에 PA0\~PA15 · PB0\~PB15 · PC0\~PC15 · PD0\~PD2가 있다. 이 중 보드에 부품이 달린 핀은 B1 버튼(PC13)과 LD2 LED(PA5) 둘뿐이다. 나머지는 핀 헤더로 나와 있어서 점퍼선으로 부품을 단다. 몇 핀은 보드가 이미 쓴다(예: PA2·PA3 = ST-LINK 시리얼, PA13·PA14 = SWD, PC14·PC15 = X2).
+- **GPIO로 하는 일:** 출력은 핀을 3.3 V나 0 V로 만들어 LED를 켜거나, 릴레이 모듈·모터 드라이버에 켜기·방향 신호를 준다. 입력은 핀 전압을 읽어 버튼·리밋 스위치·센서의 디지털 출력을 확인한다. 예: D7(PA8)에 LED와 저항을 달면 PA8을 출력으로 설정해 켠다.
+- **핀 하나, 기능 여럿:** 헤더 핀 하나는 설정에 따라 GPIO(디지털)·주변장치(PWM·UART 등의 대체 기능)·아날로그(ADC) 중 하나로 쓴다. 그래서 A0\~A5는 ADC 입력으로, PWM이라고 적힌 D 핀은 타이머 출력으로도 쓴다. 바깥 두 줄 헤더(모르포)에는 칩 핀이 거의 다 나와 있다.
+- **X2:** 32.768 kHz 수정이다. 시계(RTC)용 저속 클록(LSE)을 만든다. 메인 클록은 칩 안 HSI(8 MHz)나 ST-LINK가 보내는 8 MHz를 RCC가 받아 쓴다.
+- **사진:** NUCLEO-F411RE 사진이다. NUCLEO-F103RB와 같은 보드(MB1136 rev C)이고 가운데 칩만 다르다(출처 참고).
+
+### 2.2 강의 칩 F767에서 찾기 (NUCLEO-F767ZI, AI 생성 그림)
+
+강의 칩 F767이 들어간 ST 공식 보드 NUCLEO-F767ZI로 같은 대응을 그렸다. 자유 라이선스 실물 사진이 없어서 **보드 그림은 Google Gemini로 생성한 뒤 ST 사용자 매뉴얼(UM1974)에 맞춰 고쳤다. 실물 사진이 아니다.** 칩·ST-LINK·LED 3개·버튼·헤더·X2의 배치는 매뉴얼에 맞췄고, 작은 부품과 일부 글자는 실제와 다르다.
+
+![NUCLEO-F767ZI 구조도와 보드 그림(AI 생성 후 수정): 블록마다 보드에서 이어지는 곳을 화살표로 표시](images/stm32-intro-1/f767zi-board-map.png)
+
+- **2.1과 다른 점:** F767은 GPIO가 AHB1(최대 216 MHz)에 바로 붙는다. F103RB는 APB2에 붙는다(4장 표).
+- **GPIO:** 이 보드의 칩 STM32F767ZIT6(144핀)는 GPIO 핀이 114개다(포트 A\~G 각 16개 + PH0·PH1). 보드에 부품이 달린 핀은 LED 3개(LD1 = PB0 초록, LD2 = PB7 파랑, LD3 = PB14 빨강)와 B1 버튼(PC13)이다. 나머지는 Zio 헤더(안쪽 검은 헤더)와 모르포 헤더(바깥 두 줄)로 나온다.
+- **헤더:** 아두이노 호환 핀은 왼쪽 아래 CN9에 A0\~A5, 오른쪽 CN7·CN10에 D0\~D15가 있다.
+- **ST-LINK:** USB(CN1) 하나로 펌웨어 기록·디버그·시리얼(USART3) 통신을 한다.
+- **X2:** 32.768 kHz 수정(LSE)이다. 메인 클록은 칩 안 HSI(16 MHz)나 ST-LINK가 보내는 8 MHz를 RCC가 받아 쓴다.
+- **강의 보드와 다르다:** 강의는 강의 쪽 키트 보드(칩 STM32F767VIT6, 100핀)를 쓴다. 칩 내부 구조는 같고, 핀 수와 보드 모양이 다르다.
+- **아래 큰 커넥터(RJ45)**는 이더넷이다. 이 문서에서는 다루지 않는다.
+
 ---
 
 ## 3. 구성요소 하나씩 보기
@@ -286,6 +314,9 @@ flowchart TB
 - 인사이드 임베디드, [STM32 입문 강의 몰아보기 | ARM, GPIO, ADC, UART까지 한 번에](https://www.youtube.com/watch?v=XOsyrZGZtR8)(2026-05-16 업로드): 챕터 "ARM이란?"(0:00\~13:32). 수동 자막이 없어 음성 인식 받아쓰기로 내용을 확인했고, 잘못 들린 용어(예: "삼성 인버터" → 3상 인버터)는 문맥으로 바로잡았다.
 - [ST — STM32F103RB MCU](https://www.st.com/en/microcontrollers-microprocessors/stm32f103rb.html): 데이터시트(DS5319) · 레퍼런스 매뉴얼(RM0008) · 프로그래밍 매뉴얼(PM0056)
 - [ST — NUCLEO-F103RB 개발보드](https://www.st.com/en/evaluation-tools/nucleo-f103rb.html): 사용자 매뉴얼(UM1724)
+- 2.1 보드 사진: Ordercrazy, [Embedded World 2016, Stm32 Nucleo.jpg](https://commons.wikimedia.org/wiki/File:Embedded_World_2016,_Stm32_Nucleo.jpg)(Wikimedia Commons · CC0 1.0). NUCLEO-F411RE 사진이다. NUCLEO-F103RB와 같은 보드(MB1136 rev C)이고 가운데 칩만 다르다. 구조도·화살표·글자는 이 문서가 덧그렸다.
 - [ST — STM32F767VI MCU](https://www.st.com/en/microcontrollers-microprocessors/stm32f767vi.html): 데이터시트 · 레퍼런스 매뉴얼(RM0410)
+- [ST — NUCLEO-F767ZI 개발보드](https://www.st.com/en/evaluation-tools/nucleo-f767zi.html): 사용자 매뉴얼(UM1974). 2.2 그림의 부품 배치는 UM1974 Figure 4(Top layout)와 Figure 11(Zio 커넥터)을 기준으로 맞췄다.
+- 2.2 보드 그림: Google Gemini로 생성한 이미지(2026-11-01)를 이 문서가 고쳤다(헤더·LED 순서·수정·글자). 실물 사진이 아니다.
 
 링크 확인(2026-11-01): ST 페이지는 자동 접속이 막혀 확인하지 못했다. F103RB·NUCLEO 링크는 [MCU 펌웨어 기초 상세](MCU-펌웨어-기초-상세)의 출처와 같다.
