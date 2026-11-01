@@ -23,6 +23,9 @@ SSAFY 관통 PJT의 기획과 의견 교환을 이곳에서 진행합니다.
 
 ## 공부 자료
 
+팀 공부 기준 강의: [STM32 입문 강의 몰아보기 | ARM, GPIO, ADC, UART까지 한 번에](https://www.youtube.com/watch?v=XOsyrZGZtR8) · 채널 [인사이드 임베디드](https://www.youtube.com/@%EC%A0%9C%EC%96%B4%EC%9F%81%EC%9D%B4) · 3시간 27분 · 17챕터
+
+- [STM32 입문 1 구조와 ARM](STM32-입문-1-구조와-ARM): 강의 첫 챕터 "ARM이란?"(0:00\~13:32) 정리 · [상세](STM32-입문-1-구조와-ARM-상세)
 - [MCU 펌웨어 기초](MCU-펌웨어-기초): MCU·STM32·펌웨어 큰그림 (NUCLEO-F103RB 기준)
 
 ## 문서
