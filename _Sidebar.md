@@ -1,8 +1,10 @@
 ### 프로젝트
 
 - [위키 홈](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki)
-- [보드·모듈 선정](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EB%B3%B4%EB%93%9C-%EB%AA%A8%EB%93%88-%EC%84%A0%EC%A0%95)
-- [보드·모듈 후보 비교](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EB%B3%B4%EB%93%9C-%EB%AA%A8%EB%93%88-%ED%9B%84%EB%B3%B4-%EB%B9%84%EA%B5%90)
+- [자동차 보드 선정](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EC%9E%90%EB%8F%99%EC%B0%A8-%EB%B3%B4%EB%93%9C-%EC%84%A0%EC%A0%95)
+- [자동차 보드 후보 비교](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EC%9E%90%EB%8F%99%EC%B0%A8-%EB%B3%B4%EB%93%9C-%ED%9B%84%EB%B3%B4-%EB%B9%84%EA%B5%90)
+- [보드·모듈 선정 (보류)](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EB%B3%B4%EB%93%9C-%EB%AA%A8%EB%93%88-%EC%84%A0%EC%A0%95)
+- [보드·모듈 후보 비교 (보류)](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/%EB%B3%B4%EB%93%9C-%EB%AA%A8%EB%93%88-%ED%9B%84%EB%B3%B4-%EB%B9%84%EA%B5%90)
 
 ### 경량 LLM 테스트
 
