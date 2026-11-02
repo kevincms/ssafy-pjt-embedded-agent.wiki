@@ -12,6 +12,7 @@
 **Raspberry Pi 5**
 - [Gemma 3 1B 테스트](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Raspberry-Pi-5-Gemma-3-1B-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 - [Qwen 2.5 3B 테스트](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Raspberry-Pi-5-Qwen-2.5-3B-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+- [Qwen3 4B 테스트](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Raspberry-Pi-5-Qwen3-4B-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
 **기기 비교**
 - [Gemma 3 1B 성능 비교](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/Gemma-3-1B-Jetson-Nano%EC%99%80-Raspberry-Pi-5-%EB%B9%84%EA%B5%90)
