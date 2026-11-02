@@ -24,3 +24,9 @@
 - [STM32 입문 1 상세](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/STM32-%EC%9E%85%EB%AC%B8-1-%EA%B5%AC%EC%A1%B0%EC%99%80-ARM-%EC%83%81%EC%84%B8)
 - [MCU·펌웨어 기초](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/MCU-%ED%8E%8C%EC%9B%A8%EC%96%B4-%EA%B8%B0%EC%B4%88)
 - [MCU·펌웨어 기초 상세](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/MCU-%ED%8E%8C%EC%9B%A8%EC%96%B4-%EA%B8%B0%EC%B4%88-%EC%83%81%EC%84%B8)
+
+### 개발 환경과 원격 접속
+
+- [[STM32 개발 환경 구축 가이드]]
+- [[STM32 디버깅 작업 가이드]]
+- [[Raspberry Pi 5 Tailscale 원격 접속 가이드]]
