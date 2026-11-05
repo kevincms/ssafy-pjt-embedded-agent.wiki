@@ -1,3 +1,7 @@
+### 팀 보유 장비
+
+- [[팀 보유 키트 부품 목록]] — 임베디드 4개 / AGV 2개
+
 ### 프로젝트
 
 - [위키 홈](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki)
