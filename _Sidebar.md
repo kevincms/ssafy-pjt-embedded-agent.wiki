@@ -42,3 +42,5 @@
 - [[STM32 보드 등록 템플릿]] — F103RB / G474RE 공통
 
 - [[STM32 보드 등록 가이드]]
+
+- [patkrdj · NUCLEO-F103RB](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki/patkrdj-NUCLEO%E2%80%90F103RB-%EB%B3%B4%EB%93%9C-%EA%B8%B0%EB%A1%9D)
