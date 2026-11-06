@@ -22,7 +22,7 @@
 | Device ID / Revision ID | 0x410 / 0x2003 | 0xE0042000, 32-bit, 원시값 0x20036410 |
 | Flash / 페이지 크기 | 128 KiB / 1024 byte | 0x1FFFF7E0, 16-bit, 0x0080; st-info·팩 일치. 페이지 크기 도구·팩 정의 |
 | SRAM | 20 KiB, 0x20000000~0x20004FFF | st-info·팩·DS5319 일치, 전 영역 검사 미수행 |
-| MCU UID | 공개 문서에서 생략 | 원본 수집 문서 참조 |
+| MCU UID | 0x066BFF50 / 0x52498366 / 0x87091724 | 주소 증가 순 32비트 워드; 0x1FFFF7E8 / EC / F0, 최초 수집 |
 | 실제 동작 클록 | 외부 입력·실측 미확인 | HSE bypass → PLL ×9, AHB /1, APB1 /2, APB2 /1. HSE=8 MHz일 때만 SYSCLK/HCLK=72 MHz, PCLK1=36 MHz, PCLK2=72 MHz |
 | SWD 주파수 | 1000000 Hz | CPU 클록과 별개 |
 | 조회 전 / 후 상태 | RUNNING / RUNNING | Commander 및 API 조회 |
