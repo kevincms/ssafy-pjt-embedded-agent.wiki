@@ -4,7 +4,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 소유자 / 관리 ID | [patkrdj](https://github.com/orgs/ssafy16-embbedded21-team1-2/people/patkrdj) / **F103RB-patkrdj-01** |
+| 소유자 / 관리 ID | patkrdj / **F103RB-patkrdj-01** |
 | 수집 시각 / 기록자 | 2026-11-06 10:31~10:34 KST / 첨부 문서의 Codex 원격 수집 기록 |
 | 보드 모델 / PCB 표기 | NUCLEO-F103RB / 사용자 제공 스티커 MB1136 C-04 |
 | MCU 전체 부품명 | STM32F103RB로 식별. 전체 주문 코드·실물 마킹 미확인 |
