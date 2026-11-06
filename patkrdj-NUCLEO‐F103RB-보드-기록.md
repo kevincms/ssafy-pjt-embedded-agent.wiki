@@ -7,12 +7,12 @@
 | 소유자 / 관리 ID | [patkrdj](https://github.com/orgs/ssafy16-embbedded21-team1-2/people/patkrdj) / **F103RB-patkrdj-01** |
 | 수집 시각 / 기록자 | 2026-11-06 10:31~10:34 KST / 첨부 문서의 Codex 원격 수집 기록 |
 | 보드 모델 / PCB 표기 | NUCLEO-F103RB / 사용자 제공 스티커 MB1136 C-04 |
-| 스티커 원문 | **MB1136 C-04 A202503389** |
-| 보드 시리얼 표기 | A202503389 (사용자 제공 스티커 기준) |
 | MCU 전체 부품명 | STM32F103RB로 식별. 전체 주문 코드·실물 마킹 미확인 |
 | 용도 / 연결 모듈 | 보드 정보 등록 / 외부 모듈·배선 미확인 |
 | 연결 호스트 / OS / 아키텍처 | Raspberry Pi / Debian GNU/Linux 13.7 (trixie) / aarch64 |
 | 전원 / USB 연결 | USB ST-LINK 복합 장치, 12 Mbit/s. 점퍼·외부 전원·허브 미확인 |
+| 보드 시리얼 표기 | A202503389  |
+| 스티커 원문 | **MB1136 C-04 A202503389** |
 
 공개용 기록입니다. 접속 주소·계정, MCU UID·ST-LINK 고유 시리얼, 내부 설치·로그 경로는 생략했습니다. 관리 ID는 기존 보드와 같은 모델-소유자-번호 형식입니다. 스티커 표기와 MCU 실리콘 Revision ID는 별개입니다.
 
@@ -88,14 +88,15 @@
 
 ## ST-LINK와 USB
 
-| 항목 | 값 |
-|---|---|
-| 모델 | ST-LINK/V2.1, Nucleo 내장 |
-| ST-LINK 고유 시리얼 | 공개 문서에서 생략 |
-| 펌웨어 | st-info V2J46S32 / DETAILS.TXT V2J46M32, Build Mar 11 2025 14:03:24 |
-| USB VID:PID | 0483:374b |
-| 물리 경로·버스·장치·by-id 경로 | 공개 문서에서 생략 |
-| VCP / 저장장치 볼륨 | /dev/ttyACM0 / NODE_F103RB (재연결 시 장치명 변경 가능) |
+| 항목                    | 값                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| ST-LINK 모델            | ST-LINK/V2.1 (`lsusb`), Nucleo 내장 디버거                                                             |
+| ST-LINK 시리얼          | `066CFF535551836687112626`                                                                             |
+| 펌웨어 버전             | `st-info`: `V2J46S32`; `DETAILS.TXT`: `V2J46M32`, Build `Mar 11 2025 14:03:24`                         |
+| USB VID:PID / 물리 경로 | `0483:374b` / sysfs `3-2`, Bus 003 Port 002, 12 Mbit/s                                                 |
+| USB 버스 / 장치 번호    | Bus 003 / Device 002 (이번 수집 시점의 값)                                                             |
+| VCP 포트 / by-id 경로   | `/dev/ttyACM0` / `/dev/serial/by-id/usb-STMicroelectronics_STM32_STLink_066CFF535551836687112626-if02` |
+| 저장장치 볼륨 / 마운트  | `/dev/sda`, `NODE_F103RB` / `/media/pi/NODE_F103RB`                                                    |
 
 ## 펌웨어와 주변장치
 
