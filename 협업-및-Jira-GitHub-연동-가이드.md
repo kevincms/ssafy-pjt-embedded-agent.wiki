@@ -11,6 +11,7 @@
 | 저장소 | 주요 담당 | 관리 내용 |
 | :--- | :--- | :--- |
 | **[kevincms/ssafy-pjt-embedded-agent (Wiki)](https://github.com/kevincms/ssafy-pjt-embedded-agent/wiki)** | 팀 전체 | **기획·의사결정·시스템 아키텍처·운영 핸드북·학습 로드맵 허브** |
+| **[aide-ecu](https://github.com/ssafy16-embbedded21-team1-2/aide-ecu)** | 임베디드 (보드 A · 보드 B) | 보드 A(`board_a/`, 열관리) · 보드 B(`board_b/`, 냉각팬) STM32CubeIDE 펌웨어, 공통 CAN 정의(`common/`), ECU CAN 명세(`docs/`) |
 | **[RPI5_Agent_Docker](https://github.com/ssafy16-embbedded21-team1-2/RPI5_Agent_Docker)** | AI / 진단 Agent | RPi 5 Docker 진단 Agent, 호스트 CAN/UART 수집기, `systemd` 유닛, pytest·Ruff CI |
 | **[ssafy_embedded_pjt_setup](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup)** | 공통 셋업 / 설계·학습 | STM32 CMake 시작 템플릿, CAN 아키텍처·Tool 상세 설계서, CAN 학습자료 1\~5장, HW 점검 로그 |
 

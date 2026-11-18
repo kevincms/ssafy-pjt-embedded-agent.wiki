@@ -5,6 +5,12 @@
 - [RPi5 진단 Agent 운영 가이드](RPi5-진단-Agent-운영-가이드)
 - [협업 및 Jira · GitHub 연동 가이드](협업-및-Jira-GitHub-연동-가이드)
 
+### 팀 저장소
+
+- [aide-ecu](https://github.com/ssafy16-embbedded21-team1-2/aide-ecu) — 보드 A·B 펌웨어 (`F103RB`)
+- [RPI5_Agent_Docker](https://github.com/ssafy16-embbedded21-team1-2/RPI5_Agent_Docker) — RPi 5 진단 Agent
+- [ssafy_embedded_pjt_setup](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup) — 설계·학습자료·셋업
+
 ### 팀 보유 장비 및 보드 선정
 
 - [[팀 보유 키트 부품 목록]] — 임베디드 4개 / AGV 2개

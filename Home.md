@@ -4,6 +4,7 @@ SSAFY 관통 PJT(차량용 분산 ECU CAN 진단 Agent)의 팀 허브 위키입�
 * **Jira 보드**: [관통 PJT 1,2팀 (`PJT`)](https://buritto9617.atlassian.net/jira/software/projects/PJT)
 * **관련 저장소**:
   * [ssafy-pjt-embedded-agent](https://github.com/kevincms/ssafy-pjt-embedded-agent) (팀 기획·위키)
+  * [aide-ecu](https://github.com/ssafy16-embbedded21-team1-2/aide-ecu) (보드 A·B STM32 `NUCLEO-F103RB` 펌웨어 · `common/` CAN 정의 · `docs/` 명세)
   * [RPI5_Agent_Docker](https://github.com/ssafy16-embbedded21-team1-2/RPI5_Agent_Docker) (RPi 5 Docker 진단 Agent · 호스트 수집기 · CI)
   * [ssafy_embedded_pjt_setup](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup) (STM32 시작 템플릿 · CAN 아키텍처 설계 · 학습자료)
 
