@@ -1,5 +1,7 @@
 # Raspberry Pi 5 진단 환경 구축
 
+> **[운영 안내 · 2026-11-18]** 현재 팀 RPi 5 (`pi32`)는 ARM64 Docker 진단 Agent + 호스트 `hw_collector` + `llama-server` `systemd` 상시 서비스로 전환되었습니다. 최신 운영·API 확인·재부팅 복구 절차는 **[RPi5 진단 Agent 운영 가이드](RPi5-진단-Agent-운영-가이드)**를 참고하세요. 아래 내용은 초기 수동 `llama.cpp` · PyOCD 환경 구축 기준 참고 자료입니다.
+
 Raspberry Pi 5에서 STM32 진단 도구와 llama.cpp 기반 로컬 모델을 준비하는 가이드. 원본: setup_guide_rpi5_diagnosis_agent.md.
 
 ## 전제
