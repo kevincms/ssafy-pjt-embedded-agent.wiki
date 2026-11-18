@@ -74,9 +74,9 @@ flowchart TB
 | **Phase 2 (본 규약)** | 보드 A(열관리 제어기) · 보드 B(냉각팬 ECU) 정식 CAN ID / 페이로드 디코딩 · 고장 판정 | **협의 대기** (`PJT-16`, `PJT-20`, `PJT-27`) | 아래 미결 항목 합의 후 착수 |
 
 ### Phase 2 착수 전 팀 협의 체크리스트 (`PJT-16` · `PJT-20`)
-1. 보드 A / 보드 B 11비트 Standard CAN ID 할당 범위 및 RPi 진단 ID(`DIAG_REQ` / `DIAG_RESP`) 확정 여부
-2. 보드 A ↔ 보드 B 메시지 페이로드 바이트 배치, 단위·배율, 엔디언(Little/Big), CRC/Checksum 및 Alive Counter 포함 여부
-3. 정상 송신 주기 및 RPi 측 Stale / Timeout 임계값(`ms`) 합의
-4. 보드 A/B 보조 UART 진단 출력 유지 여부 및 포맷 확정
-5. Phase 2 실측에 포함할 고장 주입 시나리오(팬 이상, 서미스터 단선·단락, 과열, 노드 무응답, ECU GPIO 출력 열화 등)와 기대 판정 확정
+1. **11비트 CAN ID 확정 (`PJT-16` `10011` 수정 반영)**: 비트필드 계산식 `ID = (우선순위 × 256) + (장치번호 × 64) + 기능번호` (`우선순위 bit 10~8`) 기준 보드 A(`PJT-20` 초안: `0x080`/`0x180`/`0x1C0`) · 보드 B(`B_FAN_STATUS`, `B_FAN_FAULT`, `DIAG_REQ`/`B_DIAG_RESP`) 최종 ID 확정
+2. **진단 경로 및 단위 정합성**: `PJT-16`의 8B 단일 프레임 `DIAG_REQ`/`B_DIAG_RESP` (`0x01~0x03`) vs `PJT-20`의 `0x380/0x300` (`UDS + ISO-TP`) 중 최종 방식 선택, `FAN_HW_SELFCHECK`의 `target_rpm_or_duty`를 `A_FAN_CMD`의 목표 듀티(`%`)와 맞출지 확정
+3. **판정 임계치 확정**: `B_FAN_STATUS` stale 기준(예: `500 ms`), 무회전(`NO_ROTATION`) 판정 시간, `RPM_DEVIATION` 허용 오차(%) 합의
+4. **보조 UART 유지 여부**: 양산형 보드 A/B 펌웨어에서도 `/dev/ttyACM*` 디버그 진단 출력을 유지할지 확정
+5. **고장 주입 시나리오 확정**: Phase 2 실측에 포함할 고장 주입 시나리오(팬 이상, 서미스터 단선·단락, 과열, 노드 무응답, ECU GPIO 출력 열화 등)와 기대 판정 확정
    * 관련 시나리오 초안: [`ECU_GPIO_출력열화_자가진단_시나리오_설계.md`](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup/blob/main/docs/ECU_GPIO_%EC%B6%9C%EB%A0%A5%EC%97%B4%ED%99%94_%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8_%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4_%EC%84%A4%EA%B3%84.md) (`PJT-17` RPi5 GPIO `0.7~1.0V` 결함 사례 기반 3계층 BIST 시나리오)
