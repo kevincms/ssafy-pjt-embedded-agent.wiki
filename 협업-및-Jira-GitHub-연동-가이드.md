@@ -1,6 +1,6 @@
 # 협업 및 Jira · GitHub 연동 가이드
 
-> **기준일: 2026-11-18** · 프로젝트 보드: [Jira `PJT` (관통 PJT 1,2팀)](https://buritto9617.atlassian.net/jira/software/projects/PJT)
+> **기준일: 2026-11-18** · 프로젝트 보드: [Jira `PJT` (관통 PJT 1,2팀)](https://buritto9617.atlassian.net/jira/software/projects/PJT/boards/2)
 
 이 문서는 여러 레포지토리와 파트로 나뉘어 진행되는 프로젝트에서 팀원이 공통으로 따르는 **저장소 역할, Jira 보드 구조, GitHub ↔ Jira 커밋 연동 규칙, CI 검증 흐름**을 안내합니다.
 
