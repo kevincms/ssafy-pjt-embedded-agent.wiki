@@ -3,7 +3,7 @@
 > **최종 확정 기준 (v3.4 · 2026-11-17)**: 초기 검토안이던 `NUCLEO-G474RE` 도메인 게이트웨이 및 CAN FD 백본·FOC·Dual-Bank·FFT 구성을 프로젝트 범위에서 제외하고, 보유 중인 **`NUCLEO-F103RB` 2대(보드 A·보드 B) + Raspberry Pi 5(`can0`)를 단일 Classic CAN(`500 kbit/s`) 버스로 직접 연결**하고 보조 UART(`/dev/ttyACM*`)를 병행하는 3-노드 구조로 확정했습니다.
 >
 > * ECU 펌웨어 저장소: [`aide-ecu`](https://github.com/ssafy16-embbedded21-team1-2/aide-ecu) (`board_a/`, `board_b/`, `common/`, `docs/`)
-> * 상세 설계 원문: [`ssafy_embedded_pjt_setup/docs/차량용_CAN_통신_도입_및_아키텍처_설계.md`](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup/blob/main/docs/%EC%B0%A8%EB%9F%89%EC%9A%A9_CAN_%ED%86%B5%EC%8B%A0_%EB%8F%84%EC%9E%85_%EB%B0%8F_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98_%EC%84%A4%EA%B3%84.md)
+> * 상세 설계 원문: [`ssafy_embedded_pjt_setup/docs/architecture/차량용_CAN_통신_도입_및_아키텍처_설계.md`](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup/blob/main/docs/architecture/%EC%B0%A8%EB%9F%89%EC%9A%A9_CAN_%ED%86%B5%EC%8B%A0_%EB%8F%84%EC%9E%85_%EB%B0%8F_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98_%EC%84%A4%EA%B3%84.md)
 > * 호스트·컨테이너 연동 상세: [`RPI5_Agent_Docker/docs/실측_CAN_UART_연동_설계.md`](https://github.com/ssafy16-embbedded21-team1-2/RPI5_Agent_Docker/blob/main/docs/%EC%8B%A4%EC%B8%A1_CAN_UART_%EC%97%B0%EB%8F%99_%EC%84%A4%EA%B3%84.md)
 
 ---
