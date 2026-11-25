@@ -48,12 +48,12 @@ flowchart TB
 | 노드 | 하드웨어 | 통신 인터페이스 | 주요 역할 |
 | :--- | :--- | :--- | :--- |
 | **중앙 진단기** | **Raspberry Pi 5** + Seengreat RS485 Dual CAN I HAT | SocketCAN `can0` (`spi0.1`, IRQ 25, `500 kbit/s`) + USB VCP | CAN 상태·프레임·UART 진단 카운터 수집, 결정적 이상 판정, 하이브리드 LLM 설명 생성 |
-| **보드 A** | **NUCLEO-F103RB** (`Cortex-M3 @ 72 MHz`) | `bxCAN` + `SN65HVD230` + `USART2` VCP | 온도·열관리 계측, 냉각 제어 명령 송신, 통신 오류·부팅 이력 기록 |
-| **보드 B** | **NUCLEO-F103RB** (`Cortex-M3 @ 72 MHz`) | `bxCAN` + `SN65HVD230` + `USART2` VCP | 냉각팬 PWM 구동 및 상태 피드백 송신, 팬·버스 이상 감지 |
+| **보드 A** | **NUCLEO-F103RB** (`Cortex-M3 @ 72 MHz`) | `bxCAN` (`PA11/PA12`) + `SN65HVD230` + `I2C1` (`PB8/PB9`) + `USART2` VCP | `BMP280`(`0x76`) 온도·`MPU6050`(`0x68`) 진동 RMS 계측, `A_FAN_CMD(0x080)`·`A_THERMAL_STATUS(0x180)` 송신, Fail-Safe(팬 100%) |
+| **보드 B** | **NUCLEO-F103RB** (`Cortex-M3 @ 72 MHz`) | `bxCAN` + `SN65HVD230` + `USART2` VCP | 냉각팬 PWM 구동 및 `B_FAN_STATUS(0x1C0)` 피드백 송신, 팬·버스 이상(`NO_ROTATION`, `RPM_DEVIATION`, `CMD_TIMEOUT`) 감지 |
 
 ### 배선 및 핀맵 핵심 기준
 * **물리 버스**: 양 끝 `120Ω` 종단저항 2개 (`HAT` 또는 트랜시버 내장 점퍼/저항 포함해 총 2개), `CANH`/`CANL`/`GND` 공통 연결.
-* **STM32 `bxCAN` 핀**: 기본 `PA12`(`CAN_TX`), `PA11`(`CAN_RX`) 또는 리맵(`CAN_REMAP2`) `PB9`/`PB8` 중 펌웨어 설정에 일치하는 핀을 `SN65HVD230` `TXD`/`RXD`에 연결.
+* **STM32 `bxCAN` 핀**: 보드 A(`aide-ecu/board_a/board_a.ioc`)는 기본 `PA12`(`CAN_TX`), `PA11`(`CAN_RX`)을 `SN65HVD230`에 연결하고(`PB8`/`PB9`는 `I2C1` 리맵으로 `BMP280`·`MPU6050`이 사용), `PA5`(`LD2`)를 상태 표시에 사용합니다.
 * **보조 UART (`USART2`)**: `PA2`/`PA3` → ST-LINK VCP → RPi `/dev/serial/by-id/usb-STMicroelectronics_STM32_STLink_*-if02` (`115200 8N1`).
 
 ---
@@ -71,12 +71,12 @@ flowchart TB
 | 단계 | 범위 | 현재 상태 | 비고 |
 | :--- | :--- | :--- | :--- |
 | **Phase 1 (파일럿)** | `hw_test` F103(`0x100` DLC 4 100 ms + `0x123` RX) + 보조 UART 2-표본 차분 | **구현·실기기 검증 완료** (`PJT-12`, `PJT-26`) | `hw-test-f103-v1` 명세 기준 |
-| **Phase 2 (본 규약)** | 보드 A(열관리 제어기) · 보드 B(냉각팬 ECU) 정식 CAN ID / 페이로드 디코딩 · 고장 판정 | **협의 대기** (`PJT-16`, `PJT-20`, `PJT-27`) | 아래 미결 항목 합의 후 착수 |
+| **Phase 2-A (수동 주기 수신)** | 보드 A·B 주기 프레임(`A_FAN_CMD 0x080`, `A_THERMAL_STATUS 0x180`, `B_FAN_STATUS 0x1C0`) 디코더 + 고장·3-노드 교차 판정 | **AI 코드 구현·PC 테스트 완료** (`PJT-19`, `PJT-20`, `PJT-27`) | `aide-ecu-v1` (`LIVE_SPECIFICATION=aide_ecu`); 2-보드 실기기 연결 검증 대기 |
+| **Phase 2-B (능동 진단·DID)** | `DIAG_REQ`/`A_DIAG_RESP`/`B_DIAG_RESP` (`0x380`/`0x300` UDS+ISO-TP vs 8B 단일 프레임), DID 목록·F-10 고장 주입 | **팀 협의 대기** (`PJT-16`, `PJT-19`, `PJT-27`) | 아래 미결 항목 합의 후 착수 |
 
-### Phase 2 착수 전 팀 협의 체크리스트 (`PJT-16` · `PJT-20`)
-1. **11비트 CAN ID 확정 (`PJT-16` `10011` 수정 반영)**: 비트필드 계산식 `ID = (우선순위 × 256) + (장치번호 × 64) + 기능번호` (`우선순위 bit 10~8`) 기준 보드 A(`PJT-20` 초안: `0x080`/`0x180`/`0x1C0`) · 보드 B(`B_FAN_STATUS`, `B_FAN_FAULT`, `DIAG_REQ`/`B_DIAG_RESP`) 최종 ID 확정
-2. **진단 경로 및 단위 정합성**: `PJT-16`의 8B 단일 프레임 `DIAG_REQ`/`B_DIAG_RESP` (`0x01~0x03`) vs `PJT-20`의 `0x380/0x300` (`UDS + ISO-TP`) 중 최종 방식 선택, `FAN_HW_SELFCHECK`의 `target_rpm_or_duty`를 `A_FAN_CMD`의 목표 듀티(`%`)와 맞출지 확정
-3. **판정 임계치 확정**: `B_FAN_STATUS` stale 기준(예: `500 ms`), 무회전(`NO_ROTATION`) 판정 시간, `RPM_DEVIATION` 허용 오차(%) 합의
-4. **보조 UART 유지 여부**: 양산형 보드 A/B 펌웨어에서도 `/dev/ttyACM*` 디버그 진단 출력을 유지할지 확정
-5. **고장 주입 시나리오 확정**: Phase 2 실측에 포함할 고장 주입 시나리오(팬 이상, 서미스터 단선·단락, 과열, 노드 무응답, ECU GPIO 출력 열화 등)와 기대 판정 확정
-   * 관련 시나리오 초안: [`ECU_GPIO_출력열화_자가진단_시나리오_설계.md`](https://github.com/ssafy16-embbedded21-team1-2/ssafy_embedded_pjt_setup/blob/main/docs/ECU_GPIO_%EC%B6%9C%EB%A0%A5%EC%97%B4%ED%99%94_%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8_%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4_%EC%84%A4%EA%B3%84.md) (`PJT-17` RPi5 GPIO `0.7~1.0V` 결함 사례 기반 3계층 BIST 시나리오)
+### Phase 2 잔여 팀 협의 체크리스트 (`PJT-16` · `PJT-19` · `PJT-20`)
+1. **보드 B 주기 메시지 최종 ID · 고장 형식**: `PJT-20` 제안(`0x080`/`0x180`/`0x1C0`, `500 kbit/s`) 기준 보드 B 최종 ID 및 단일 `fault_code` vs 비트 플래그 통일, 무회전/RPM 오차 임계치 확정 (`aide-ecu-v1`은 `AIDE_B_FAULT_ENCODING=code|bitmask` 모두 지원).
+2. **진단 경로 및 엔디안·패딩 통일**: 8B 단일 프레임 `DIAG_REQ`/`B_DIAG_RESP` (`0x01~0x03`) vs `0x380/0x300` (`UDS + ISO-TP`) 중 최종 방식, 패딩(`0x00`/`0xCC`), DID 데이터 엔디안 확정.
+3. **진단 항목(DID) 번호 배정 및 F-10 시험 모드**: 보드 A 명세 8·11절 기준 DID 번호 배정과 `a_state=TEST` 고장 주입 요청 규약 확정.
+4. **보조 UART 유지 여부**: 양산형 보드 A/B 펌웨어에서도 `/dev/ttyACM*` 디버그 진단 출력을 유지할지 확정.
+5. **실물 고장 주입 검증**: Phase 2 E2E 검증 시 `BMP280` SDA 분리(`0x7FFF`/FAILSAFE 100%), 보드 B CAN 분리(`500 ms` 타임아웃), 팬 구속·과온·GPIO 출력 열화 시나리오 확인 (`ECU_GPIO_출력열화_자가진단_시나리오_설계.md`).

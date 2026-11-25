@@ -33,7 +33,7 @@ PC 브라우저에서 `http://127.0.0.1:18000/docs`에 접속하면 Swagger UI�
 
 ### 주요 엔드포인트
 * `GET /health`: Agent 상태, 현재 모드(`"fixture"` 또는 `"live"`), `llm_enabled` 확인
-* `GET /capabilities`: 활성 프로필(`product`), 허용 도구 목록, `physical_collection` 여부, 판정 명세 ID(`hw-test-f103-v1` 등) 확인
+* `GET /capabilities`: 활성 프로필(`product`), 허용 도구 목록, `physical_collection` 여부, 판정 명세 ID(`hw-test-f103-v1` 또는 `LIVE_SPECIFICATION=aide_ecu` 설정 시 `aide-ecu-v1`) 확인
 * `POST /diagnose`: 진단 실행 (`use_llm: false|true`, `llm_target: "auto"|"local"|"external"`)
   * 참고: 실제 LLM 추론 중에는 추가 `/diagnose` 요청에 `HTTP 429`로 동시 실행을 1건으로 제한하며, `/health`는 계속 `200 OK`를 유지합니다.
 * `POST /verify`: `fixture-acceptance-v1` 13종 가상 기준 케이스 일괄 검증
@@ -74,7 +74,7 @@ docker compose ps
 docker exec rpi5-agent-agent-1 cat /sys/fs/cgroup/memory.max
 ```
 
-> **주의**: 컨테이너나 환경 설정을 다시 띄울 때 라이브 모드를 쓰려면 `.env` 또는 실행 환경에서 `EVIDENCE_PROVIDER=http_collector`를 지정해야 합니다 (`compose.yaml` 기본값은 가상 모드 `fixture`). API 키나 `.env` 원문, 호스트 비밀번호는 Git·Wiki·Jira에 절대 커밋하지 않습니다.
+> **주의**: 컨테이너나 환경 설정을 다시 띄울 때 라이브 모드를 쓰려면 `.env` 또는 실행 환경에서 `EVIDENCE_PROVIDER=http_collector`를 지정해야 합니다 (`compose.yaml` 기본값은 가상 모드 `fixture`). 보드 A·B 3-노드 주기 CAN(`0x080`/`0x180`/`0x1C0`) 모드를 쓰려면 추가로 `LIVE_SPECIFICATION=aide_ecu`를 지정합니다(`AIDE_B_FAULT_ENCODING=code|bitmask`, `AIDE_INCLUDE_UART=false|true`). API 키나 `.env` 원문, 호스트 비밀번호는 Git·Wiki·Jira에 절대 커밋하지 않습니다.
 
 ---
 
